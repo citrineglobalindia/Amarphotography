@@ -749,7 +749,7 @@ async function contentSummary() {
       notes: [[pub(D.faqs).length + ' FAQs', pub(D.faqs).length > 0], [(S.contact || {}).whatsapp ? 'WhatsApp on' : 'WhatsApp not set', !!(S.contact || {}).whatsapp], [(S.contact || {}).phone ? 'Phone shown' : 'No phone yet', !!(S.contact || {}).phone]] },
   ];
 }
-const PAL = ['#7d1430', '#b48d57', '#544a44', '#d49aab', '#8a6a3f'];
+const PAL = ['#1f1c19', '#b8924f', '#7a6f64', '#d9c39a', '#4d453e'];
 function donutSVG(parts, centre, sub) {
   const r = 46, C = 2 * Math.PI * r, tot = parts.reduce((s, p) => s + p.v, 0); let off = 0;
   const segs = tot ? parts.map((p, i) => { if (!p.v) return ''; const len = p.v / tot * C, gap = parts.filter(x => x.v).length > 1 ? 2 : 0;

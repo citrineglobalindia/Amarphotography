@@ -1,9 +1,9 @@
 :root{
-  --bg:#f6f3ee;--card:#fff;--ink:#1b1715;--ink-2:#544a44;--mute:#8d837c;--line:#e7e1d9;--line-2:#d8d0c6;
-  --maroon:#7d1430;--maroon-2:#5e0e23;--maroon-soft:#f5e8ec;--gold:#b48d57;--side:#1b1715;--side-2:#2a2421;
+  --bg:#f3f1ed;--card:#fff;--ink:#1b1715;--ink-2:#544a44;--mute:#8d837c;--line:#e7e1d9;--line-2:#d8d0c6;
+  --maroon:#1f1c19;--maroon-2:#000;--maroon-soft:#f4ecdc;--gold:#b8924f;--side:#0e0d0c;--side-2:#1d1a17;
   --ok:#2f7a4f;--ok-soft:#e5f2ea;--warn:#a8650c;--warn-soft:#fbf0dc;--bad:#b3261e;--bad-soft:#fbe7e5;--info:#2f5d8a;--info-soft:#e6eef7;
-  --f-head:"Cormorant Garamond",Georgia,serif;--f-ui:"Jost","Helvetica Neue",Arial,sans-serif;--f-logo:"Bodoni Moda",Didot,serif;
-  --r:12px;--r-sm:8px;--shadow:0 1px 2px rgba(27,23,21,.05),0 6px 24px rgba(27,23,21,.06);--ease:cubic-bezier(.22,.8,.18,1);
+  --f-head:"Fraunces",Georgia,serif;--f-ui:"Manrope","Helvetica Neue",Arial,sans-serif;--f-logo:"Fraunces",Georgia,serif;
+  --r:18px;--r-sm:12px;--shadow:0 1px 2px rgba(27,23,21,.05),0 6px 24px rgba(27,23,21,.06);--ease:cubic-bezier(.22,.8,.18,1);
   --side-w:248px;--top-h:68px;
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -439,3 +439,8 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px}
 .wc-grid>*{min-width:0}
 .wc-b{grid-template-columns:118px minmax(0,1fr)}
 @media (max-width:860px){.wc-grid{grid-template-columns:minmax(0,1fr)}.wc-bars .wc-b{grid-template-columns:minmax(0,1fr)}.wc-bars .bigtot{display:flex;align-items:baseline;gap:8px}.vbars{gap:6px}}
+
+/* Amar theme accents */
+.brand b,.boot b,.login-quote b{font-style:italic;font-weight:300;color:#d0ad6f}
+.btn.pri{border-radius:999px}
+.btn{border-radius:999px}
