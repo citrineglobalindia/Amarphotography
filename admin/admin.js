@@ -174,7 +174,6 @@ const ROUTES = [
   ['leads', 'Enquiries', I.leads, viewLeads],
   ['home', 'Home', I.hero, viewPage, 'Website pages'],
   ['about', 'About Us', I.story, viewPage],
-  ['portfolio', 'Portfolio', I.photo, viewPage],
   ['films', 'Films', I.film, viewPage],
   ['clients', 'Clients', I.story, viewPage],
   ['contact', 'Contact Us', I.mail, viewPage],
@@ -518,7 +517,7 @@ const DEF = {
     method_body1: 'Every film is built around your story — the vows, the speeches, the music you love. We shoot with cinema cameras, gimbals and drones, then craft each edit with colour grading and sound design.',
     method_body2: 'Choose a short teaser for sharing, a highlight film, or a full-length documentary of every ritual.',
   },
-  clients_page: { title: 'Our Clients', subtitle: 'Every couple. A story worth telling.', cta_title: 'Cinematic love, captured beautifully', cta_image: IMG('about-banner.jpg') },
+  clients_page: { title: 'Client Stories', subtitle: 'Select a story to experience', cta_title: 'Cinematic love, captured beautifully', cta_image: IMG('about-banner.jpg') },
   contact_page: {
     title: 'Contact Us', subtitle: "Let's create something worth remembering.", banner: IMG('contact-hero.jpg'),
     side_title: 'Tell us your story', side_body: "From your first celebration to the moments you'll treasure forever, we'd love to hear what you're planning.", side_image: IMG('contact-portrait.jpg'),
@@ -562,8 +561,8 @@ const PAGES = [
     { id: 'films', t: 'All films', d: 'Add YouTube films, covers and order', count: D => `${pub(D.films).length} published`, run: p => viewFilms(p) },
     { id: 'method', t: 'The way we film', d: 'Text and photo about your filmmaking', sec: 'films_page.method', fields: [T('method_eyebrow', 'Small label'), T('method_title', 'Headline'), T('method_body1', 'Paragraph 1', { rows: 4 }), T('method_body2', 'Paragraph 2', { rows: 3 })], imgs: [T('method_image', 'Photo')] },
   ] },
-  { id: 'clients', t: 'Clients', url: '/clients', key: 'clients_page', sections: [
-    HEADER('clients_page'),
+  { id: 'clients', t: 'Client Stories', url: '/clients', key: 'clients_page', sections: [
+    { id: 'header', t: 'Page header', d: 'Big title and small subtitle above the gallery', fields: [T('title', 'Title'), T('subtitle', 'Subtitle')] },
     { id: 'stories', t: 'Client stories', d: 'Each story gets its own page with gallery and film', count: D => `${pub(D.stories).length} published`, run: p => viewStories(p) },
     { id: 'cta', t: 'Banner', d: 'Closing photo banner', sec: 'clients_page.cta', fields: [T('cta_title', 'Headline')], imgs: [T('cta_image', 'Background photo (wide)', { widths: [800, 1600, 2400] })] },
   ] },
@@ -740,7 +739,7 @@ async function contentSummary() {
       P('Team members', (D.team || []).filter(t => !t.is_founder).length, 'team', hv('about.team')),
       P('Approach pillars', (A.approach || []).length, 'approach', hv('about.approach')),
       P('Journey steps', (A.journey || []).length, 'journey', hv('about.journey'))] },
-    { id: 'portfolio', t: 'Portfolio', type: 'bars', total: media.length, unit: 'photos', parts: PCATS.map(([c, t]) => P(t, media.filter(m => (m.categories || []).includes(c)).length, 'photos')) },
+    
     { id: 'films', t: 'Films', type: 'ring', total: films.length, unit: 'published', done: films.filter(f => f.youtube_id).length, doneLabel: 'have a YouTube video',
       notes: [[films.filter(f => f.featured).length + ' on home page', true], [((D.films || []).length - films.length) + ' hidden', (D.films || []).length === films.length]] },
     { id: 'clients', t: 'Clients', type: 'donut', unit: 'stories', parts: [P('Published', stories.length, 'stories'), P('Drafts', (D.stories || []).length - stories.length, 'stories')],

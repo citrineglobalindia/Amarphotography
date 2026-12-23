@@ -152,6 +152,8 @@ function applyFeatured(S, films) {
 
 /* ---------- content regions ---------- */
 const filmCard = f => `<div class="film" role="button" tabindex="0" data-film="${esc(f.slug)}" data-yt="${esc(f.youtube_id || '')}" data-title="${esc(f.title)}" data-poster="${esc(f.cover ? (f.cover.set && Object.values(f.cover.set).pop()) || f.cover.src : '')}" data-cursor="Play"><div class="thumb">${imgHTML(f.cover, f.title + ' — wedding film still', { sizes: '(max-width:720px) 80vw, 33vw' })}<span class="play">${PLAY}</span><span class="bar">▶<i></i>${esc(f.duration || '')}</span></div><h3>${esc(f.title)}</h3><p>${esc(f.subtitle || '')}</p></div>`;
+const kindKey = k => String(k || '').toLowerCase().replace(/[^a-z]/g, '');
+const galleryCard = (s, i) => { const c = s.cover || s.hero || {}; const land = c.w && c.h && c.w > c.h * 1.1; return `<a class="client-card" href="story.html?s=${encodeURIComponent(s.slug)}" data-cat="${kindKey(s.kind)}" style="aspect-ratio:${land ? '3/2' : '2/3'}">${imgHTML(c, `${s.names} — ${s.kind}`, { sizes: '(max-width:600px) 50vw, (max-width:1100px) 33vw, 25vw' })}<div class="client-overlay"><h3 class="client-names">${esc(s.names)}</h3><p class="client-category">${esc(s.kind)}</p></div></a>`; };
 const storyCard = s => `<a class="card" href="story.html?s=${encodeURIComponent(s.slug)}" data-cursor="View"><div class="ph">${imgHTML(s.cover || s.hero, s.names, { sizes: '(max-width:720px) 80vw, 33vw' })}<div class="ov"><span>View story</span></div></div><h3>${esc(s.kind)}</h3><p>${esc(s.names)}</p></a>`;
 const galleryItem = (g, i) => `<figure class="it" data-cat="${esc((g.categories || []).join(' '))}" data-cursor="View" data-reveal style="--d:${(i % 3) * 0.08}s">${imgHTML(g.image, g.alt, { sizes: '(max-width:720px) 50vw, 33vw' })}<figcaption>${esc((g.categories || [''])[0])}</figcaption></figure>`;
 
@@ -184,7 +186,7 @@ async function hydrate() {
   if (films.length) C.films = Object.fromEntries(films.map(f => [f.slug, f.youtube_id || ''])); else C.films = C.films || {};
   if (D.settings && films.length) applyFeatured(D.settings, films);
   const stories = (D.stories || []).filter(x => x.published !== false);
-  $$('[data-region="stories"]').forEach(g => { if (stories.length) g.innerHTML = stories.map(storyCard).join(''); });
+  $$('[data-region="stories"]').forEach(g => { if (stories.length) g.innerHTML = stories.map(g.dataset.style === 'gallery' ? galleryCard : storyCard).join(''); });
   const pf = $('[data-region="portfolio"]');
   if (pf && D.media && D.media.length) pf.innerHTML = D.media.map((m, i) => galleryItem({ image: m.image, alt: m.alt, categories: m.categories }, i)).join('');
   const fq = $('[data-region="faqs"]'), faqs = (D.faqs || []).filter(f => f.published !== false);
