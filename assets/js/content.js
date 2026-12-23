@@ -1,6 +1,6 @@
 /* Amar Photography — live content + marketing layer for the public site.
    Runs before site.js; site.js waits on window.MPF_READY. */
-import { getStore, isSupabase, demoHasEdits, imgHTML } from './store.js';
+import { getStore, isSupabase, demoHasEdits, imgHTML } from './store.js?v=202612232330';
 
 const C = window.MPF_CONFIG = window.MPF_CONFIG || {};
 const $ = (s, r = document) => r.querySelector(s);
