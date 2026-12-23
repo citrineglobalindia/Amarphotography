@@ -186,7 +186,7 @@ async function hydrate() {
   if (films.length) C.films = Object.fromEntries(films.map(f => [f.slug, f.youtube_id || ''])); else C.films = C.films || {};
   if (D.settings && films.length) applyFeatured(D.settings, films);
   const stories = (D.stories || []).filter(x => x.published !== false);
-  $$('[data-region="stories"]').forEach(g => { if (stories.length) g.innerHTML = stories.map(g.dataset.style === 'gallery' ? galleryCard : storyCard).join(''); });
+  $$('[data-region="stories"]').forEach(g => { if (stories.length) { const lim = +g.dataset.limit || stories.length; g.innerHTML = stories.slice(0, lim).map(g.dataset.style === 'gallery' ? galleryCard : storyCard).join(''); } });
   const pf = $('[data-region="portfolio"]');
   if (pf && D.media && D.media.length) pf.innerHTML = D.media.map((m, i) => galleryItem({ image: m.image, alt: m.alt, categories: m.categories }, i)).join('');
   const fq = $('[data-region="faqs"]'), faqs = (D.faqs || []).filter(f => f.published !== false);

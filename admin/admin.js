@@ -538,7 +538,6 @@ const PAGES = [
     { id: 'films', t: 'Films', d: 'Films marked “Show on home page” appear here (up to 6)', sec: 'home.films', fields: [T('films_title', 'Section title'), T('films_sub', 'Section text', { rows: 2 })], count: D => `${Math.min(6, pub(D.films).filter(f => f.featured).length)} on home`, run: p => viewFilms(p) },
     { id: 'services', t: 'Our services', d: 'The numbered services grid', sec: 'home.services', fields: [T('services_eyebrow', 'Small label'), T('services_title', 'Section title')], list: { k: 'services', item: 'service', fields: [T('title', 'Service name'), T('text', 'Description', { rows: 2 })] }, count: (D, V) => `${(V.services || []).filter(s => s.title).length} services` },
     { id: 'clients', t: 'Our clients', d: 'Couple stories carousel — every published story shows here', sec: 'home.clients', fields: [T('clients_title', 'Section title'), T('clients_sub', 'Section text')], count: D => `${pub(D.stories).length} stories`, run: p => viewStories(p) },
-    { id: 'cta', t: 'Banner', d: 'Full-width photo banner with a button', sec: 'home.cta', fields: [T('cta_banner', 'Headline'), T('cta_button', 'Button text')], imgs: [T('cta_image', 'Background photo (wide)', { widths: [800, 1600, 2400] })] },
     { id: 'quote', t: 'Quote band', d: 'The closing one-line quote', sec: 'home.quote', fields: [T('quote', 'Quote')] },
   ] },
   { id: 'about', t: 'About Us', url: '/about', key: 'about', sections: [
@@ -548,12 +547,10 @@ const PAGES = [
     { id: 'team', t: 'Founders & team', d: 'People cards — mark someone as founder to show them large', sec: 'about.founders', secLabel: 'Show founders', fields: [T('founders_title', 'Founders title'), T('team_title', 'Team title'), T('team_sub', 'Team text')], count: D => `${(D.team || []).filter(t => t.is_founder).length} founders · ${(D.team || []).filter(t => !t.is_founder).length} team`, run: p => editTeam(p) },
     { id: 'approach', t: 'Our approach', d: 'Three short pillars', sec: 'about.approach', fields: [T('approach_title', 'Section title')], list: { k: 'approach', item: 'pillar', fields: [T('title', 'Title'), T('text', 'Text', { rows: 2 })] }, count: (D, V) => `${(V.approach || []).filter(s => s.title).length} pillars` },
     { id: 'journey', t: 'Your journey', d: 'The step-by-step “how it works” timeline', sec: 'about.journey', fields: [T('journey_eyebrow', 'Small label'), T('journey_title', 'Section title')], list: { k: 'journey', item: 'step', fields: [T('title', 'Step name'), T('text', 'Text', { rows: 2 })] }, count: (D, V) => `${(V.journey || []).filter(s => s.title).length} steps` },
-    { id: 'cta', t: 'Banner', d: 'Closing photo banner', sec: 'about.cta', fields: [T('cta_title', 'Headline')], imgs: [T('cta_image', 'Background photo (wide)', { widths: [800, 1600, 2400] })] },
   ] },
   { id: 'portfolio', t: 'Portfolio', url: '/portfolio', key: 'portfolio_page', sections: [
     HEADER('portfolio_page'),
     { id: 'photos', t: 'Photos', d: 'The gallery grid with filter tabs — upload, tag and reorder', count: D => `${(D.media || []).length} photos`, run: p => viewPortfolio(p) },
-    { id: 'cta', t: 'Banner', d: 'Closing photo banner', sec: 'portfolio_page.cta', fields: [T('cta_title', 'Headline')], imgs: [T('cta_image', 'Background photo (wide)', { widths: [800, 1600, 2400] })] },
   ] },
   { id: 'films', t: 'Films', url: '/films', key: 'films_page', sections: [
     HEADER('films_page'),
@@ -564,7 +561,6 @@ const PAGES = [
   { id: 'clients', t: 'Client Stories', url: '/clients', key: 'clients_page', sections: [
     { id: 'header', t: 'Page header', d: 'Big title and small subtitle above the gallery', fields: [T('title', 'Title'), T('subtitle', 'Subtitle')] },
     { id: 'stories', t: 'Client stories', d: 'Each story gets its own page with gallery and film', count: D => `${pub(D.stories).length} published`, run: p => viewStories(p) },
-    { id: 'cta', t: 'Banner', d: 'Closing photo banner', sec: 'clients_page.cta', fields: [T('cta_title', 'Headline')], imgs: [T('cta_image', 'Background photo (wide)', { widths: [800, 1600, 2400] })] },
   ] },
   { id: 'contact', t: 'Contact Us', url: '/contact', key: 'contact_page', sections: [
     HEADER('contact_page'),
