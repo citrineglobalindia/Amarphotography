@@ -8,10 +8,10 @@ window.MPF_CONFIG = {
   whatsapp: "919986775913",
   phoneDisplay: "+91 99867 75913",
   social: {
-    instagram: "https://www.instagram.com/",
-    facebook: "https://www.facebook.com/",
-    youtube: "https://www.youtube.com/",
-    pinterest: "https://www.pinterest.com/"
+    instagram: "https://www.instagram.com/amarphotographyblr10/",
+    facebook: "https://www.facebook.com/profile.php?id=61586706171198",
+    youtube: "",
+    pinterest: ""
   },
   // YouTube video IDs for each film (the part after watch?v=). Empty = "film coming soon" card.
   films: {

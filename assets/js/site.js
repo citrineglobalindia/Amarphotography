@@ -37,7 +37,7 @@ const MPF_BOOT = () => {
   });
 
   /* ---------- config → DOM ---------- */
-  $$('[data-social]').forEach(a => { const u = C.social && C.social[a.dataset.social]; if (u) a.href = u; });
+  $$('[data-social]').forEach(a => { const u = C.social && C.social[a.dataset.social]; if (u) a.href = u; else a.style.display = 'none'; });
   $$('[data-email]').forEach(a => { if (!C.email) { if (a.closest('.mbar')) return; const box = a.closest('li') || (a.parentElement.tagName === 'P' && a.parentElement.textContent.trim().length < 60 ? a.parentElement : a); box.style.display = 'none'; return; } a.href = 'mailto:' + C.email; if (!a.children.length) a.textContent = C.email; });
   if (C.whatsapp) $$('.mbar a[data-email]').forEach(a => { a.href = 'https://wa.me/' + C.whatsapp; a.target = '_blank'; a.lastChild.textContent = 'WhatsApp'; });
   $$('[data-phone]').forEach(el => {

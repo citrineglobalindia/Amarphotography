@@ -21,7 +21,7 @@ async function kv(mode, key, val) {
     r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
   });
 }
-const SEED_V = '2026-12-24a';
+const SEED_V = '2026-12-24b';
 async function seedData() {
   const r = await fetch(new URL('../data/seed.json', import.meta.url)); return r.json();
 }
