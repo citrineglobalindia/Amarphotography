@@ -364,3 +364,30 @@ body[data-page="contact"] .pbanner{height:clamp(220px,26vw,360px)}
   .jr-eyebrow{gap:16px;letter-spacing:.22em}
   .jr-ic{width:66px;height:66px}.jr-ic svg{width:30px;height:30px}
 }
+
+/* ===== tighter vertical rhythm (less blank space between sections) ===== */
+:root{--sec:clamp(44px,5vw,76px)}
+.sec{padding:var(--sec) 0}
+.sec-head{margin-bottom:clamp(26px,3vw,40px)}
+.sec-head .eyebrow{margin-bottom:10px}
+.sec-head p{margin-top:10px}
+.sec-foot{margin-top:clamp(24px,2.6vw,36px)}
+.svc-sec,.jr-sec{padding:var(--sec) 0}
+.svc-head,.jr-head{margin-bottom:clamp(28px,3vw,42px)}
+.svc-rule,.jr-rule{margin-top:16px}
+.home-stories{padding:var(--sec) var(--gut)}
+.home-stories .sec-head{margin-bottom:clamp(24px,2.6vw,34px)}
+.stats{margin-top:0}
+section[data-sec="home.stats"]{padding-bottom:0}
+.quote-band{padding:clamp(40px,4.6vw,64px) var(--gut)}
+.ftr-cta{padding:clamp(44px,5vw,72px) var(--gut)}
+.ftr-cta h2{margin-bottom:22px}
+.ftr-grid{padding:clamp(36px,4vw,52px) var(--gut)}
+.phead{padding:clamp(32px,4vw,52px) var(--gut) clamp(24px,3vw,36px)}
+.cs-header{padding-top:clamp(32px,4vw,52px)}
+.cs-filters{padding:clamp(24px,3vw,36px) 20px clamp(28px,3vw,40px)}
+.cs-wrap{padding-bottom:var(--sec)}
+.ig{padding:var(--sec) 0}
+.ig .sec-head{margin-bottom:clamp(20px,2.4vw,30px)}
+.ticker{padding:14px 0}
+.split{gap:clamp(28px,5vw,80px)}
