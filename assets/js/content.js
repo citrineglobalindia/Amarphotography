@@ -1,7 +1,7 @@
 /* Amar Photography — live content + marketing layer for the public site.
    Runs before site.js; site.js waits on window.MPF_READY. */
-import { svcCard } from './services.js?v=202612241300';
-import { getStore, isSupabase, demoHasEdits, imgHTML } from './store.js?v=202612241300';
+import { svcCard, journeyCard } from './services.js?v=202612241310';
+import { getStore, isSupabase, demoHasEdits, imgHTML } from './store.js?v=202612241310';
 
 const C = window.MPF_CONFIG = window.MPF_CONFIG || {};
 const $ = (s, r = document) => r.querySelector(s);
@@ -135,7 +135,7 @@ function applyPages(S) {
   const get = path => { const i = path.indexOf('.'); const v = (S[path.slice(0, i)] || {})[path.slice(i + 1)]; return v; };
   $$('[data-k]').forEach(el => { const v = get(el.dataset.k); if (typeof v === 'string' && v.trim()) el.innerHTML = nl(v); });
   $$('[data-k-img]').forEach(el => setImg(el, get(el.dataset.kImg)));
-  $$('[data-k-list]').forEach(el => { const v = get(el.dataset.kList), fn = LISTS[el.dataset.kList]; if (fn && Array.isArray(v) && v.filter(x => x && x.title).length) el.innerHTML = v.filter(x => x && x.title).map(fn).join(''); });
+  $$('[data-k-list]').forEach(el => { const v = get(el.dataset.kList), fn = el.dataset.style === 'journey' ? journeyCard : LISTS[el.dataset.kList]; if (fn && Array.isArray(v) && v.filter(x => x && x.title).length) el.innerHTML = v.filter(x => x && x.title).map(fn).join(''); });
   $$('[data-k-stats], [data-bind="home.stats"]').forEach(el => { const v = get(el.dataset.kStats || 'home.stats'); if (Array.isArray(v) && v.filter(x => x && x.value).length) el.innerHTML = v.filter(x => x && x.value).map(statHTML).join(''); });
   // hide sections the editor switched off
   const hidden = (S.layout || {});

@@ -1,4 +1,4 @@
-import { getStore, isSupabase, imgHTML, processImage, uploadVideo, youtubeId, uuid } from '/assets/js/store.js?v=202612241300';
+import { getStore, isSupabase, imgHTML, processImage, uploadVideo, youtubeId, uuid } from '/assets/js/store.js?v=202612241310';
 
 /* ================= helpers ================= */
 const $ = (s, r = document) => r.querySelector(s);
@@ -546,7 +546,7 @@ const PAGES = [
     { id: 'stats', t: 'Numbers strip', d: 'Four highlight numbers', sec: 'about.stats', stats: 'stats', count: (D, V) => `${(V.stats || []).filter(s => s.value).length} items` },
     { id: 'team', t: 'Founders & team', d: 'People cards — mark someone as founder to show them large', sec: 'about.founders', secLabel: 'Show founders', fields: [T('founders_title', 'Founders title'), T('team_title', 'Team title'), T('team_sub', 'Team text')], count: D => `${(D.team || []).filter(t => t.is_founder).length} founders · ${(D.team || []).filter(t => !t.is_founder).length} team`, run: p => editTeam(p) },
     { id: 'approach', t: 'Our approach', d: 'Three short pillars', sec: 'about.approach', fields: [T('approach_title', 'Section title')], list: { k: 'approach', item: 'pillar', fields: [T('title', 'Title'), T('text', 'Text', { rows: 2 })] }, count: (D, V) => `${(V.approach || []).filter(s => s.title).length} pillars` },
-    { id: 'journey', t: 'Your journey', d: 'The step-by-step “how it works” timeline', sec: 'about.journey', fields: [T('journey_eyebrow', 'Small label'), T('journey_title', 'Section title')], list: { k: 'journey', item: 'step', fields: [T('title', 'Step name'), T('text', 'Text', { rows: 2 })] }, count: (D, V) => `${(V.journey || []).filter(s => s.title).length} steps` },
+    { id: 'journey', t: 'Your journey', d: 'The step-by-step “how it works” timeline', sec: 'about.journey', fields: [T('journey_eyebrow', 'Small label'), T('journey_title', 'Section title')], list: { k: 'journey', item: 'step', fields: [T('title', 'Step name'), T('text', 'Text', { rows: 2 })], image: true }, count: (D, V) => `${(V.journey || []).filter(s => s.title).length} steps` },
   ] },
   { id: 'portfolio', t: 'Portfolio', url: '/portfolio', key: 'portfolio_page', sections: [
     HEADER('portfolio_page'),
