@@ -533,3 +533,35 @@ section[data-sec="home.stats"]{padding-bottom:0}
   .ftr-grid p{font-size:13.5px;line-height:1.6;margin-bottom:8px}
   .ftr-grid ul a{font-size:14px}
 }
+
+/* ===== mobile: Services & Journey as small 2-column tiles (no swiping needed) ===== */
+@media (max-width:700px){
+  .svc-sec ~ * .swipe-cue,.svc-sec .swipe-cue,.jr-sec .swipe-cue{display:none}
+  .svc-grid,.jr-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;overflow:visible;margin:0;padding:0}
+  /* service tile: photo on top, text below */
+  .svc-card{flex:none;display:flex;flex-direction:column;min-height:0;border-radius:16px}
+  .svc-ph{position:relative;inset:auto;width:100%;aspect-ratio:4/3;clip-path:none}
+  .svc-bd{margin:0;padding:12px 12px 14px;position:relative}
+  .svc-top{position:absolute;top:-22px;left:12px;margin:0;gap:8px}
+  .svc-ic{width:38px;height:38px;border-radius:10px;box-shadow:0 0 0 2px #e1c38f inset,0 0 0 3px var(--card)}
+  .svc-ic svg{width:19px;height:19px}
+  .svc-n{display:none}
+  .svc-card h3{font-size:15.5px;line-height:1.15;margin:22px 0 6px}
+  .svc-card p{font-size:12px;line-height:1.45;margin:0;-webkit-line-clamp:3}
+  .svc-go{display:none}
+  .svc-card:hover{transform:none}
+  /* journey tile */
+  .jr-card{flex:none;padding:0 10px 18px;border-radius:16px}
+  .jr-ph{width:calc(100% + 20px);aspect-ratio:16/10;border-radius:16px 16px 0 0;margin-bottom:-20px}
+  .jr-ic{width:40px;height:40px;box-shadow:0 0 0 2.5px #e1c38f,0 0 0 5px #fdfbf7}
+  .jr-ic svg{width:19px;height:19px}
+  .jr-card h3{font-size:12.5px;letter-spacing:.1em;margin-top:10px}
+  .jr-bar{width:32px;height:2px;margin:8px auto}
+  .jr-card p{font-size:12px;line-height:1.45}
+  .jr-card::after{height:4px;width:40%}
+  .jr-arrow{display:none}
+}
+@media (max-width:360px){
+  .svc-card h3{font-size:14px}
+  .jr-card h3{font-size:11.5px;letter-spacing:.06em}
+}
