@@ -21,6 +21,7 @@ async function kv(mode, key, val) {
     r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
   });
 }
+const SEED_V = '2026-12-24a';
 async function seedData() {
   const r = await fetch(new URL('../data/seed.json', import.meta.url)); return r.json();
 }
@@ -30,7 +31,8 @@ class LocalStore {
   async _db() {
     if (this._cache) return this._cache;
     let d = await kv('get', 'db');
-    if (!d) { d = await seedData(); d.leads = d.leads || []; await kv('put', 'db', d); }
+    if (d && d.__v !== SEED_V && !LocalStore.hasEdits()) d = null; /* refresh built-in content when it changes, unless the demo was edited */
+    if (!d) { d = await seedData(); d.leads = d.leads || []; d.__v = SEED_V; await kv('put', 'db', d); }
     TABLES.forEach(t => d[t] = d[t] || []);
     this._cache = d; return d;
   }

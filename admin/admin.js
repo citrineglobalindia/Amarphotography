@@ -1,4 +1,4 @@
-import { getStore, isSupabase, imgHTML, processImage, uploadVideo, youtubeId, uuid } from '/assets/js/store.js';
+import { getStore, isSupabase, imgHTML, processImage, uploadVideo, youtubeId, uuid } from '/assets/js/store.js?v=202612241300';
 
 /* ================= helpers ================= */
 const $ = (s, r = document) => r.querySelector(s);
@@ -485,7 +485,7 @@ const DEF = {
     intro_link: 'Meet the team', intro_image: IMG('intro-kiss.jpg'),
     stats: [{ value: 'Candid', label: '& traditional' }, { value: '5', label: 'Coverage styles' }, { value: 'Photo · Film', label: 'One team' }, { value: 'Anywhere', label: 'We travel for you' }],
     films_title: 'Films', films_sub: 'Cinematic wedding films that bring your story to life, with real emotions and timeless moments.',
-    services_eyebrow: 'What we do', services_title: 'Our Services',
+    services_eyebrow: 'Our Services', services_title: 'Capturing Every Chapter\nof Your Wedding Story',
     services: [
       { title: 'Candid Photography', text: "Unposed, honest frames of the laughter, tears and glances you'll want to relive." },
       { title: 'Traditional Coverage', text: 'Every ritual, every family portrait — complete, beautifully lit coverage of your ceremonies.' },
@@ -536,7 +536,7 @@ const PAGES = [
     { id: 'intro', t: 'Intro / bio', d: 'The studio introduction next to the photo', fields: [T('intro_eyebrow', 'Small label'), T('intro_title', 'Headline', { rows: 2, max: 140 }), T('intro_body', 'Paragraph 1', { rows: 4 }), T('intro_body2', 'Paragraph 2', { rows: 3 }), T('intro_link', 'Link text (goes to About)')], imgs: [T('intro_image', 'Intro photo (portrait)')] },
     { id: 'stats', t: 'Numbers strip', d: 'Four highlight numbers', sec: 'home.stats', stats: 'stats', count: (D, V) => `${(V.stats || []).filter(s => s.value).length} items` },
     { id: 'films', t: 'Films', d: 'Films marked “Show on home page” appear here (up to 6)', sec: 'home.films', fields: [T('films_title', 'Section title'), T('films_sub', 'Section text', { rows: 2 })], count: D => `${Math.min(6, pub(D.films).filter(f => f.featured).length)} on home`, run: p => viewFilms(p) },
-    { id: 'services', t: 'Our services', d: 'The numbered services grid', sec: 'home.services', fields: [T('services_eyebrow', 'Small label'), T('services_title', 'Section title')], list: { k: 'services', item: 'service', fields: [T('title', 'Service name'), T('text', 'Description', { rows: 2 })] }, count: (D, V) => `${(V.services || []).filter(s => s.title).length} services` },
+    { id: 'services', t: 'Our services', d: 'The numbered services grid', sec: 'home.services', fields: [T('services_eyebrow', 'Small label'), T('services_title', 'Section title')], list: { k: 'services', item: 'service', fields: [T('title', 'Service name'), T('text', 'Description', { rows: 2 })], image: true }, count: (D, V) => `${(V.services || []).filter(s => s.title).length} services` },
     { id: 'clients', t: 'Our clients', d: 'Couple stories carousel — every published story shows here', sec: 'home.clients', fields: [T('clients_title', 'Section title'), T('clients_sub', 'Section text')], count: D => `${pub(D.stories).length} stories`, run: p => viewStories(p) },
     { id: 'quote', t: 'Quote band', d: 'The closing one-line quote', sec: 'home.quote', fields: [T('quote', 'Quote')] },
   ] },
@@ -605,13 +605,14 @@ function listEditor(spec, items) {
   const w = el(`<div class="f"><span>${esc(spec.item[0].toUpperCase() + spec.item.slice(1))}s <small class="muted">— use ↑ ↓ to reorder</small></span><div class="le"></div><button type="button" class="btn sm">${I.plus}Add ${esc(spec.item)}</button></div>`);
   const box = $('.le', w);
   const draw = () => {
-    box.innerHTML = rows.map((r, i) => `<div class="le-row" data-id="${i}"><span class="le-n">${String(i + 1).padStart(2, '0')}</span><div class="le-f">${spec.fields.map(f => f.rows ? `<textarea rows="${f.rows}" data-i="${i}" data-f="${f.k}" placeholder="${esc(f.label)}">${esc(r[f.k] || '')}</textarea>` : `<input type="text" data-i="${i}" data-f="${f.k}" value="${esc(r[f.k] || '')}" placeholder="${esc(f.label)}">`).join('')}</div><div class="le-a">${moveBtns}<button type="button" class="btn sm ghost danger" data-rm="${i}" aria-label="Remove">${I.x}</button></div></div>`).join('') || '<p class="muted">None yet.</p>';
+    box.innerHTML = rows.map((r, i) => `<div class="le-row" data-id="${i}"><span class="le-n">${String(i + 1).padStart(2, '0')}</span><div class="le-f">${spec.image ? `<div class="le-img" data-img="${i}"></div>` : ''}${spec.fields.map(f => f.rows ? `<textarea rows="${f.rows}" data-i="${i}" data-f="${f.k}" placeholder="${esc(f.label)}">${esc(r[f.k] || '')}</textarea>` : `<input type="text" data-i="${i}" data-f="${f.k}" value="${esc(r[f.k] || '')}" placeholder="${esc(f.label)}">`).join('')}</div><div class="le-a">${moveBtns}<button type="button" class="btn sm ghost danger" data-rm="${i}" aria-label="Remove">${I.x}</button></div></div>`).join('') || '<p class="muted">None yet.</p>';
     $$('[data-f]', box).forEach(inp => inp.oninput = () => rows[+inp.dataset.i][inp.dataset.f] = inp.value);
+    if (spec.image) $$('[data-img]', box).forEach(slot => { const i = +slot.dataset.img; const w = imageField('Photo (optional — a default photo is used if empty)', rows[i].image || null); slot.appendChild(w); const t = setInterval(() => { if (!slot.isConnected) return clearInterval(t); rows[i].image = w._value || null; }, 400); });
     $$('[data-rm]', box).forEach(b => b.onclick = () => { rows.splice(+b.dataset.rm, 1); draw(); });
     $$('[data-move]', box).forEach(b => b.onclick = e => { e.stopPropagation(); const i = +b.closest('[data-id]').dataset.id, j = b.dataset.move === 'up' ? i - 1 : i + 1; if (j < 0 || j >= rows.length) return; [rows[i], rows[j]] = [rows[j], rows[i]]; draw(); });
   };
   $(':scope > button', w).onclick = () => { rows.push({}); draw(); const l = $$('[data-f]', box); l[l.length - spec.fields.length]?.focus(); };
-  draw(); w._get = () => rows.map(r => Object.fromEntries(spec.fields.map(f => [f.k, String(r[f.k] || '').trim()]))).filter(r => r[spec.fields[0].k]);
+  draw(); w._get = () => rows.map(r => { const o = Object.fromEntries(spec.fields.map(f => [f.k, String(r[f.k] || '').trim()])); if (spec.image && r.image) o.image = r.image; return o; }).filter(r => r[spec.fields[0].k]);
   return w;
 }
 function statsEditor(items) {

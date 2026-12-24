@@ -1,6 +1,7 @@
 /* Amar Photography — live content + marketing layer for the public site.
    Runs before site.js; site.js waits on window.MPF_READY. */
-import { getStore, isSupabase, demoHasEdits, imgHTML } from './store.js?v=202612232330';
+import { svcCard } from './services.js?v=202612241300';
+import { getStore, isSupabase, demoHasEdits, imgHTML } from './store.js?v=202612241300';
 
 const C = window.MPF_CONFIG = window.MPF_CONFIG || {};
 const $ = (s, r = document) => r.querySelector(s);
@@ -111,7 +112,7 @@ function applySettings(S) {
 
 
 /* ---------- page-by-page content (admin → Pages) ---------- */
-const SVC_ROW = (x, i) => `<article><span class="n">${String(i + 1).padStart(2, '0')}</span><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p></article>`;
+const SVC_ROW = svcCard;
 const LISTS = {
   'home.services': SVC_ROW,
   'about.approach': x => `<div><h3>${esc(x.title)}</h3><div class="rule"></div><p>${esc(x.text)}</p></div>`,

@@ -277,3 +277,50 @@ body[data-page="contact"] .pbanner{height:clamp(220px,26vw,360px)}
 .ftr .credit a{color:var(--ink);border-bottom:1px solid var(--line-2);padding-bottom:1px;transition:border-color .3s}
 .ftr .credit a:hover{border-color:var(--ink)}
 @media (max-width:600px){.ftr .copy{flex-direction:column;align-items:flex-start;padding-bottom:calc(22px + 64px)}}
+
+/* =========================================================
+   Our Services — image cards with diagonal photo split
+   ========================================================= */
+.svc-sec{--cream:#f6efe5;--card:#fbf7f1;--green:#123a2c;--green-2:#0d2c21;--gold2:#c39a5b;position:relative;overflow:hidden;background:var(--cream);padding:clamp(72px,8vw,112px) 0}
+.svc-shade{position:absolute;left:-60px;top:-80px;width:420px;height:320px;pointer-events:none;background:radial-gradient(closest-side,rgba(160,128,80,.22),transparent 70%),radial-gradient(closest-side at 70% 60%,rgba(160,128,80,.16),transparent 75%);filter:blur(18px);opacity:.9}
+.svc-leaf{position:absolute;right:clamp(-20px,1vw,30px);top:clamp(-10px,1vw,20px);width:clamp(120px,14vw,220px);color:var(--gold2);opacity:.75;pointer-events:none}
+.svc-head{text-align:center;margin:0 auto clamp(40px,4.5vw,60px);position:relative}
+.svc-eyebrow{display:inline-flex;align-items:center;gap:22px;margin:0 0 14px;font-family:var(--f-head);font-weight:600;font-size:clamp(15px,1.4vw,20px);letter-spacing:.32em;text-transform:uppercase;color:#1d1b18}
+.svc-eyebrow::before,.svc-eyebrow::after{content:"";width:clamp(36px,4.4vw,72px);height:1.5px;background:var(--gold2)}
+.svc-title{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(32px,3.9vw,58px);line-height:1.12;letter-spacing:-.005em;color:#1d1b18;margin:0;text-transform:none}
+.svc-rule{display:block;width:120px;height:3px;border-radius:3px;background:var(--gold2);margin:22px auto 0}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,1.8vw,26px)}
+.svc-card{position:relative;display:flex;min-height:clamp(250px,19vw,282px);background:var(--card);border-radius:22px;overflow:hidden;box-shadow:0 1px 0 rgba(195,154,91,.25),0 14px 34px -18px rgba(60,40,15,.35);border:1px solid rgba(195,154,91,.22);transition:transform .5s var(--ease),box-shadow .5s,background .45s,border-color .45s}
+.svc-ph{position:absolute;inset:0 auto 0 0;width:46%;clip-path:polygon(0 0,100% 0,74% 100%,0 100%);overflow:hidden}
+.svc-ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.svc-bd{position:relative;margin-left:42%;padding:clamp(22px,2vw,28px) clamp(20px,2vw,28px) clamp(22px,2vw,28px) clamp(6px,1vw,14px);display:flex;flex-direction:column;flex:1}
+.svc-top{display:flex;align-items:center;gap:22px;margin-bottom:10px}
+.svc-ic{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;background:var(--green);color:#e7c78f;box-shadow:0 0 0 2px rgba(195,154,91,.55) inset;transition:background .45s,color .45s,box-shadow .45s}
+.svc-ic svg{width:27px;height:27px}
+.svc-n{font-family:var(--f-display);font-size:15px;letter-spacing:.08em;color:#2b2925;transition:color .45s}
+.svc-card h3{font-family:"Lora",Georgia,serif;font-weight:700;font-size:clamp(24px,2.05vw,33px);line-height:1.04;letter-spacing:-.005em;text-transform:none;color:var(--green);margin:0 0 14px;transition:color .45s}
+.svc-card p{font-family:var(--f-display);font-size:clamp(14px,1.05vw,16px);line-height:1.5;color:#2f2c28;margin:0 0 18px;transition:color .45s}
+.svc-go{margin-top:auto;align-self:flex-end;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1.6px solid #2b2925;color:#2b2925;transition:background .35s,color .35s,border-color .35s,transform .35s}
+.svc-go svg{width:20px;height:20px}
+/* featured / hover state: deep green card */
+.svc-card:hover,.svc-card:focus-within,.svc-grid:not(:hover) .svc-card:nth-child(2){background:var(--green);border-color:var(--gold2);box-shadow:0 0 0 1.5px var(--gold2),0 22px 44px -20px rgba(13,44,33,.55)}
+.svc-card:hover{transform:translateY(-4px)}
+.svc-card:hover .svc-ph img{transform:scale(1.06)}
+.svc-card:hover h3,.svc-card:focus-within h3,.svc-grid:not(:hover) .svc-card:nth-child(2) h3{color:#f4ead8}
+.svc-card:hover p,.svc-card:focus-within p,.svc-grid:not(:hover) .svc-card:nth-child(2) p,.svc-card:hover .svc-n,.svc-grid:not(:hover) .svc-card:nth-child(2) .svc-n{color:rgba(244,234,216,.85)}
+.svc-card:hover .svc-ic,.svc-card:focus-within .svc-ic,.svc-grid:not(:hover) .svc-card:nth-child(2) .svc-ic{background:transparent;color:#e7c78f;box-shadow:0 0 0 1.6px #e7c78f inset}
+.svc-card:hover .svc-go,.svc-card:focus-within .svc-go,.svc-grid:not(:hover) .svc-card:nth-child(2) .svc-go{border-color:#e7c78f;color:#e7c78f}
+.svc-go:hover{background:#e7c78f;color:var(--green)!important;transform:translateX(3px)}
+@media (max-width:1180px){.svc-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:700px){
+  .svc-grid{grid-template-columns:1fr;gap:16px}
+  .svc-card{min-height:230px}
+  .svc-ph{width:42%}
+  .svc-bd{margin-left:38%}
+  .svc-ic{width:44px;height:44px}.svc-ic svg{width:23px;height:23px}
+  .svc-card h3{font-size:23px}
+  .svc-eyebrow{letter-spacing:.24em;gap:14px}
+  .svc-leaf{opacity:.4}
+}
+.svc-sec>.wrap{max-width:1720px;padding:0 clamp(16px,2.6vw,46px)}
+.svc-card h3{hyphens:manual}
